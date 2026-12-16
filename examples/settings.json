@@ -1,0 +1,9 @@
+{
+  "season": "Summer 2027",
+  "locations": ["Canada", "Toronto", "Waterloo", "Ottawa", "Vancouver", "Montreal", "Calgary"],
+  "roles": ["software", "machine learning", "data engineering", "cybersecurity", "cloud", "quant", "fintech", "research"],
+  "min_score": 65,
+  "refresh_hours": 6,
+  "auto_refresh": false,
+  "gmail_label": "Recruitment"
+}
