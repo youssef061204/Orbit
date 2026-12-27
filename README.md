@@ -1,5 +1,7 @@
 # Orbit
 
+**[Online demo](https://orbit-demo-gray.vercel.app)**: made-up data that nothing is sent from. Orbit itself runs on your own computer.
+
 Orbit is a Windows-local workspace for reviewing internship listings, preparing applications from verified profile facts, and tracking recruitment mail. It starts with Canadian undergraduate technical roles and a configurable Summer 2027 preference.
 
 ## Start on Windows
