@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { demo, demoFile } from "./demo";
 import { Activity, BriefcaseBusiness, CircleStop, FileText, Inbox, ListChecks, Orbit, Settings2, UserRound } from "lucide-react";
 
 type Fact = { id: string; label: string; value: string; verified: boolean; excerpt: string; location: string };
@@ -15,8 +16,11 @@ const tabs = [
   ["Documents", FileText], ["Knowledge base", UserRound], ["Inbox", Inbox], ["Settings", Settings2]
 ] as const;
 const prefix = "/api/v1";
+const DEMO = process.env.NEXT_PUBLIC_ORBIT_DEMO === "1";
+const file = (path:string) => DEMO ? demoFile(path) : prefix + path;
 
 async function api<T>(path:string, method = "GET", body?:unknown):Promise<T> {
+  if (DEMO) return await demo(path, method, body) as T;
   const request = await fetch(prefix + path, {method, ...(body instanceof FormData ? {body} : body === undefined ? {} :
     {body: JSON.stringify(body), headers: {"Content-Type":"application/json"}})});
   const data = await request.json();
@@ -98,8 +102,9 @@ export default function Home() {
     </aside>
     <main>
       <header><div><h1>{tab}</h1><p className="muted">{tab==="Command center"?"Your internship search workspace":data?.settings.season || "Local workspace"}</p></div>
-      <div className="row"><span className="badge">{data ? data.stopped ? "Control stopped" : "Local service online" : "Connecting"}</span>
+      <div className="row"><span className="badge">{data ? data.stopped ? "Control stopped" : DEMO ? "Demo data" : "Local service online" : "Connecting"}</span>
       <button className="btn stop" onClick={()=>void perform(async()=>{await api("/control/stop","POST");setPreview(false);setForm(undefined);},false)}><CircleStop size={16}/>Emergency stop</button></div></header>
+      {DEMO && <p className="card legal">Demo with a made-up applicant, employers and portal. It runs in your browser, and nothing is sent anywhere. The real app runs on your own Windows computer: <a href="https://github.com/youssef061204/Orbit">code and setup</a>.</p>}
       {notice && <div className="notice" role="alert">{notice}</div>}
       {data?.stopped && <p><button className="btn" disabled={busy} onClick={()=>post("/control/resume")}>Resume computer control</button></p>}
       {!data && !notice && <p>Connecting to the Orbit service…</p>}
@@ -112,7 +117,7 @@ export default function Home() {
         <div className="split"><section className="card"><div className="row between"><h2>Portal preview</h2>
           {selected&&form&&!data.stopped&&<button className="btn" onClick={()=>{setFrame(Date.now());setPreview(!preview);}}>{preview?"Hide preview":"Show preview"}</button>}</div>
           <div className="stage">{preview && selected && form && !data.stopped ? /* eslint-disable-next-line @next/next/no-img-element */
-            <img key={selected} alt="Active application portal with form controls masked" src={`${prefix}/applications/${selected}/preview?frame=${frame}`} onError={()=>{setPreview(false);setNotice("Preview is unavailable for this portal state.");}}/>
+            <img key={selected} alt="Active application portal with form controls masked" src={file(`/applications/${selected}/preview?frame=${frame}`)} onError={()=>{setPreview(false);setNotice("Preview is unavailable for this portal state.");}}/>
             : <div><Activity size={30} style={{margin:"0 auto 10px"}}/><p>{job?.title || "No active application selected"}</p><small>{form ? new URL(form.url).hostname : "Open a portal from Applications to see its progress."}</small></div>}</div>
         </section><section className="card"><h2>Recent activity</h2>{data.events.slice(-10).reverse().map(event=><div className="line row between" key={event.id}><span>{display(event.category)}</span><small>{new Date(event.at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</small></div>)}{!data.events.length&&<small>Import your profile or add a job board to begin.</small>}</section></div>
       </>}
@@ -143,7 +148,7 @@ export default function Home() {
           <button className="btn" disabled={busy||data.stopped} onClick={()=>action("open")}>Open portal</button>
           <button className="btn" disabled={busy} onClick={()=>void perform(()=>api(`/jobs/${job.id}/authorize`,"DELETE"))}>Revoke access</button></div></div>
           <div className="card"><h2>Application documents</h2><div className="row">{["resume","cover"].map(type=><button key={type} className="btn" disabled={busy} onClick={()=>post(`/jobs/${job.id}/documents/${type}`)}>{type==="resume"?"Generate résumé":"Generate cover letter"}</button>)}</div>
-          {data.documents.filter(d=>d.job_id===job.id).map(d=><div key={d.id} className="row between line"><a href={`${prefix}/documents/${d.id}/pdf`} target="_blank">{d.type==="resume"?"Résumé PDF":"Cover letter PDF"}</a><button className="btn" disabled={busy||d.approved} onClick={()=>post(`/documents/${d.id}/approve`)}>{d.approved?"Approved":"Approve PDF"}</button></div>)}</div>
+          {data.documents.filter(d=>d.job_id===job.id).map(d=><div key={d.id} className="row between line"><a href={file(`/documents/${d.id}/pdf`)} target="_blank">{d.type==="resume"?"Résumé PDF":"Cover letter PDF"}</a><button className="btn" disabled={busy||d.approved} onClick={()=>post(`/documents/${d.id}/approve`)}>{d.approved?"Approved":"Approve PDF"}</button></div>)}</div>
           {form&&app.state==="APPLYING"&&<div className="card"><h2>Detected fields</h2><div className="row"><button className="btn" disabled={busy} onClick={()=>action("observe")}>Refresh fields</button><button className="btn" disabled={busy} onClick={()=>action("autofill")}>Fill verified matches</button></div>
             <details><summary>Windows desktop controls</summary><p className="legal">Focus the dedicated Chromium portal before using its keyboard controls. The global shortcut Ctrl+Alt+F12 stops control.</p><div className="row">{["up","down"].map(dir=><button key={dir} className="btn" disabled={busy||data.stopped} onClick={()=>{setNotice("Focus the Orbit Chromium portal within 3 seconds.");window.setTimeout(()=>post(`/applications/${selected}/desktop-scroll/${dir}`),3000);}}>Scroll {dir}</button>)}</div></details>
             <details><summary>Local form assistance</summary><Form submit={f=>void perform(async()=>{
@@ -167,7 +172,7 @@ export default function Home() {
             {app.state==="APPROVED"&&<button className="btn primary" disabled={busy} onClick={()=>action("submit")}>Submit approved application</button>}
             {app.state==="SUBMISSION_UNKNOWN"&&<p>Check the portal or employer email before taking further action.</p>}</div>}</>}
       </section></div>}
-      {data && tab==="Documents" && data.documents.map(doc=><section className="card" key={doc.id}><div className="row between"><h2>{doc.type==="resume"?"Résumé":"Cover letter"}</h2><a href={`${prefix}/documents/${doc.id}/pdf`} target="_blank">Open PDF</a></div>
+      {data && tab==="Documents" && data.documents.map(doc=><section className="card" key={doc.id}><div className="row between"><h2>{doc.type==="resume"?"Résumé":"Cover letter"}</h2><a href={file(`/documents/${doc.id}/pdf`)} target="_blank">Open PDF</a></div>
         <div className="grid"><div><h3>Verified profile statements</h3>{data.facts.filter(f=>f.verified).map(f=><p key={f.id}>{f.label} · {f.value}</p>)}</div><div><h3>Prepared version</h3>{doc.lines.map((line,i)=><p key={i}>{line}</p>)}</div></div></section>)}
       {data && tab==="Documents" && !data.documents.length&&<p className="card muted">Generate a document from an application.</p>}
       {data && tab==="Knowledge base" && <><div className="grid"><section className="card"><h2>Import experience</h2><Form submit={f=>post("/sources",f)}><label>Résumé, transcript, or project notes<input type="file" name="file" accept=".pdf,.docx,.txt,.md,.csv" required/></label><button className="btn" disabled={busy}>Import for verification</button></Form></section>

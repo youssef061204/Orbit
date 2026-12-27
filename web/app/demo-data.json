@@ -1,0 +1,641 @@
+{
+ "settings": {
+  "locations": [
+   "Canada",
+   "Toronto",
+   "Vancouver",
+   "Montreal",
+   "Waterloo",
+   "Ottawa",
+   "Calgary"
+  ],
+  "roles": [
+   "software",
+   "engineer",
+   "data",
+   "machine learning",
+   "developer"
+  ],
+  "season": "Summer 2027",
+  "min_score": 65,
+  "refresh_hours": 6,
+  "auto_refresh": false,
+  "gmail_label": "Recruitment",
+  "local_ai_daily_limit": 20
+ },
+ "facts": [
+  {
+   "id": "fact-0",
+   "label": "Name",
+   "value": "Sam Rivers",
+   "verified": true,
+   "source_id": "demo",
+   "location": "Page 1",
+   "excerpt": "Sam Rivers"
+  },
+  {
+   "id": "fact-1",
+   "label": "Email",
+   "value": "sam@example.com",
+   "verified": true,
+   "source_id": "demo",
+   "location": "Page 1",
+   "excerpt": "sam@example.com"
+  },
+  {
+   "id": "fact-2",
+   "label": "Phone",
+   "value": "+1 416 555 0100",
+   "verified": true,
+   "source_id": "demo",
+   "location": "Page 1",
+   "excerpt": "+1 416 555 0100"
+  },
+  {
+   "id": "fact-3",
+   "label": "GitHub",
+   "value": "github.com/example",
+   "verified": true,
+   "source_id": "demo",
+   "location": "Page 1",
+   "excerpt": "github.com/example"
+  },
+  {
+   "id": "fact-4",
+   "label": "School",
+   "value": "Example University",
+   "verified": true,
+   "source_id": "demo",
+   "location": "Page 1",
+   "excerpt": "Example University"
+  },
+  {
+   "id": "fact-5",
+   "label": "Education",
+   "value": "BSc Computer Science, Example University, expected April 2028",
+   "verified": true,
+   "source_id": "demo",
+   "location": "Page 1",
+   "excerpt": "BSc Computer Science, Example University, expected April 2028"
+  },
+  {
+   "id": "fact-6",
+   "label": "Experience",
+   "value": "Teaching assistant for an introductory programming course of 60 students",
+   "verified": true,
+   "source_id": "demo",
+   "location": "Page 1",
+   "excerpt": "Teaching assistant for an introductory programming course of 60 students"
+  },
+  {
+   "id": "fact-7",
+   "label": "Project",
+   "value": "Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "verified": true,
+   "source_id": "demo",
+   "location": "Page 1",
+   "excerpt": "Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL"
+  },
+  {
+   "id": "fact-8",
+   "label": "Project",
+   "value": "Campus map in TypeScript and React",
+   "verified": true,
+   "source_id": "demo",
+   "location": "Page 1",
+   "excerpt": "Campus map in TypeScript and React"
+  },
+  {
+   "id": "fact-9",
+   "label": "Skill",
+   "value": "Python",
+   "verified": true,
+   "source_id": "demo",
+   "location": "Page 1",
+   "excerpt": "Python"
+  },
+  {
+   "id": "fact-10",
+   "label": "Skill",
+   "value": "SQL",
+   "verified": true,
+   "source_id": "demo",
+   "location": "Page 1",
+   "excerpt": "SQL"
+  },
+  {
+   "id": "fact-11",
+   "label": "Skill",
+   "value": "TypeScript",
+   "verified": true,
+   "source_id": "demo",
+   "location": "Page 1",
+   "excerpt": "TypeScript"
+  },
+  {
+   "id": "fact-12",
+   "label": "Skill",
+   "value": "React",
+   "verified": true,
+   "source_id": "demo",
+   "location": "Page 1",
+   "excerpt": "React"
+  },
+  {
+   "id": "fact-13",
+   "label": "Skill",
+   "value": "Kubernetes",
+   "verified": false,
+   "source_id": "demo",
+   "location": "Page 2",
+   "excerpt": "Kubernetes"
+  },
+  {
+   "id": "fact-14",
+   "label": "Graduation date",
+   "value": "April 2028",
+   "verified": false,
+   "source_id": "demo",
+   "location": "Page 2",
+   "excerpt": "April 2028"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-0",
+   "title": "Software Engineering Intern",
+   "company": "Quillon Robotics",
+   "location": "Toronto, ON",
+   "active": true,
+   "description": "Summer 2027. Build Python services and React tools for warehouse robots. SQL is a plus.",
+   "url": "https://example.com/?job=0",
+   "match": {
+    "score": 90,
+    "points": {
+     "skills": 15,
+     "role": 25,
+     "geography": 20,
+     "student": 20,
+     "season": 10
+    },
+    "skills": [
+     "Python",
+     "SQL",
+     "React"
+    ],
+    "qualified": true,
+    "eligibility": "Review graduation, work authorization, and other employer requirements against the posting.",
+    "competitiveness": "Insufficient evidence to estimate interview likelihood."
+   }
+  },
+  {
+   "id": "job-1",
+   "title": "Data Engineering Intern",
+   "company": "Harbourlight Energy",
+   "location": "Vancouver, BC",
+   "active": true,
+   "description": "Summer 2027. Move grid sensor data with Python and SQL and check that it is right.",
+   "url": "https://example.com/?job=1",
+   "match": {
+    "score": 85,
+    "points": {
+     "skills": 10,
+     "role": 25,
+     "geography": 20,
+     "student": 20,
+     "season": 10
+    },
+    "skills": [
+     "Python",
+     "SQL"
+    ],
+    "qualified": true,
+    "eligibility": "Review graduation, work authorization, and other employer requirements against the posting.",
+    "competitiveness": "Insufficient evidence to estimate interview likelihood."
+   }
+  },
+  {
+   "id": "job-2",
+   "title": "Machine Learning Intern",
+   "company": "Tessera Maps",
+   "location": "Waterloo, ON",
+   "active": true,
+   "description": "Summer 2027. Train small vision models in Python that read street signs.",
+   "url": "https://example.com/?job=2",
+   "match": {
+    "score": 80,
+    "points": {
+     "skills": 5,
+     "role": 25,
+     "geography": 20,
+     "student": 20,
+     "season": 10
+    },
+    "skills": [
+     "Python"
+    ],
+    "qualified": true,
+    "eligibility": "Review graduation, work authorization, and other employer requirements against the posting.",
+    "competitiveness": "Insufficient evidence to estimate interview likelihood."
+   }
+  },
+  {
+   "id": "job-3",
+   "title": "Software Developer Co-op",
+   "company": "Oriel Payments",
+   "location": "Montreal, QC",
+   "active": true,
+   "description": "Fall 2027. TypeScript and React work on a payments dashboard.",
+   "url": "https://example.com/?job=3",
+   "match": {
+    "score": 75,
+    "points": {
+     "skills": 10,
+     "role": 25,
+     "geography": 20,
+     "student": 20,
+     "season": 0
+    },
+    "skills": [
+     "TypeScript",
+     "React"
+    ],
+    "qualified": true,
+    "eligibility": "Review graduation, work authorization, and other employer requirements against the posting.",
+    "competitiveness": "Insufficient evidence to estimate interview likelihood."
+   }
+  },
+  {
+   "id": "job-4",
+   "title": "Software Engineering Intern, Fall 2027",
+   "company": "Ferncliff Health",
+   "location": "Ottawa, ON",
+   "active": true,
+   "description": "Backend services in Python for clinic scheduling.",
+   "url": "https://example.com/?job=4",
+   "match": {
+    "score": 70,
+    "points": {
+     "skills": 5,
+     "role": 25,
+     "geography": 20,
+     "student": 20,
+     "season": 0
+    },
+    "skills": [
+     "Python"
+    ],
+    "qualified": false,
+    "eligibility": "The posting title explicitly lists a different term.",
+    "competitiveness": "Insufficient evidence to estimate interview likelihood."
+   }
+  },
+  {
+   "id": "job-5",
+   "title": "Data Analyst Intern",
+   "company": "Copperline Rail",
+   "location": "Denver, CO",
+   "active": true,
+   "description": "Summer 2027. SQL reporting on train punctuality.",
+   "url": "https://example.com/?job=5",
+   "match": {
+    "score": 60,
+    "points": {
+     "skills": 5,
+     "role": 25,
+     "geography": 0,
+     "student": 20,
+     "season": 10
+    },
+    "skills": [
+     "SQL"
+    ],
+    "qualified": false,
+    "eligibility": "Review graduation, work authorization, and other employer requirements against the posting.",
+    "competitiveness": "Insufficient evidence to estimate interview likelihood."
+   }
+  },
+  {
+   "id": "job-6",
+   "title": "Senior Software Engineer",
+   "company": "Tessera Maps",
+   "location": "Toronto, ON",
+   "active": true,
+   "description": "Lead the rendering team. TypeScript.",
+   "url": "https://example.com/?job=6",
+   "match": {
+    "score": 50,
+    "points": {
+     "skills": 5,
+     "role": 25,
+     "geography": 20,
+     "student": 0,
+     "season": 0
+    },
+    "skills": [
+     "TypeScript"
+    ],
+    "qualified": false,
+    "eligibility": "Review graduation, work authorization, and other employer requirements against the posting.",
+    "competitiveness": "Insufficient evidence to estimate interview likelihood."
+   }
+  },
+  {
+   "id": "job-7",
+   "title": "Marketing Intern",
+   "company": "Juniper & Vale",
+   "location": "Toronto, ON",
+   "active": true,
+   "description": "Summer 2027. Plan campaigns for spring products.",
+   "url": "https://example.com/?job=7",
+   "match": {
+    "score": 50,
+    "points": {
+     "skills": 0,
+     "role": 0,
+     "geography": 20,
+     "student": 20,
+     "season": 10
+    },
+    "skills": [],
+    "qualified": false,
+    "eligibility": "Review graduation, work authorization, and other employer requirements against the posting.",
+    "competitiveness": "Insufficient evidence to estimate interview likelihood."
+   }
+  }
+ ],
+ "documents": {
+  "job-0-resume": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Project — Campus map in TypeScript and React",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Skill — Python",
+   "Skill — SQL",
+   "Skill — React",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Skill — TypeScript"
+  ],
+  "job-0-cover": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Dear Hiring Team,",
+   "I am applying for the Software Engineering Intern position at Quillon Robotics.",
+   "The following highlights from my background are relevant to the role.",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Project — Campus map in TypeScript and React",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Skill — Python",
+   "Skill — SQL",
+   "Skill — React",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Skill — TypeScript",
+   "Thank you for considering my application.",
+   "Sincerely,",
+   "Sam Rivers"
+  ],
+  "job-1-resume": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Project — Campus map in TypeScript and React",
+   "Skill — Python",
+   "Skill — SQL",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Skill — TypeScript",
+   "Skill — React"
+  ],
+  "job-1-cover": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Dear Hiring Team,",
+   "I am applying for the Data Engineering Intern position at Harbourlight Energy.",
+   "The following highlights from my background are relevant to the role.",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Project — Campus map in TypeScript and React",
+   "Skill — Python",
+   "Skill — SQL",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Skill — TypeScript",
+   "Skill — React",
+   "Thank you for considering my application.",
+   "Sincerely,",
+   "Sam Rivers"
+  ],
+  "job-2-resume": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Project — Campus map in TypeScript and React",
+   "Skill — Python",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Skill — SQL",
+   "Skill — TypeScript",
+   "Skill — React"
+  ],
+  "job-2-cover": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Dear Hiring Team,",
+   "I am applying for the Machine Learning Intern position at Tessera Maps.",
+   "The following highlights from my background are relevant to the role.",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Project — Campus map in TypeScript and React",
+   "Skill — Python",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Skill — SQL",
+   "Skill — TypeScript",
+   "Skill — React",
+   "Thank you for considering my application.",
+   "Sincerely,",
+   "Sam Rivers"
+  ],
+  "job-3-resume": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Project — Campus map in TypeScript and React",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Skill — TypeScript",
+   "Skill — React",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Skill — Python",
+   "Skill — SQL"
+  ],
+  "job-3-cover": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Dear Hiring Team,",
+   "I am applying for the Software Developer Co-op position at Oriel Payments.",
+   "The following highlights from my background are relevant to the role.",
+   "Project — Campus map in TypeScript and React",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Skill — TypeScript",
+   "Skill — React",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Skill — Python",
+   "Skill — SQL",
+   "Thank you for considering my application.",
+   "Sincerely,",
+   "Sam Rivers"
+  ],
+  "job-4-resume": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Project — Campus map in TypeScript and React",
+   "Skill — Python",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Skill — SQL",
+   "Skill — TypeScript",
+   "Skill — React"
+  ],
+  "job-4-cover": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Dear Hiring Team,",
+   "I am applying for the Software Engineering Intern, Fall 2027 position at Ferncliff Health.",
+   "The following highlights from my background are relevant to the role.",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Project — Campus map in TypeScript and React",
+   "Skill — Python",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Skill — SQL",
+   "Skill — TypeScript",
+   "Skill — React",
+   "Thank you for considering my application.",
+   "Sincerely,",
+   "Sam Rivers"
+  ],
+  "job-5-resume": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Skill — SQL",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Project — Campus map in TypeScript and React",
+   "Skill — Python",
+   "Skill — TypeScript",
+   "Skill — React"
+  ],
+  "job-5-cover": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Dear Hiring Team,",
+   "I am applying for the Data Analyst Intern position at Copperline Rail.",
+   "The following highlights from my background are relevant to the role.",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Skill — SQL",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Project — Campus map in TypeScript and React",
+   "Skill — Python",
+   "Skill — TypeScript",
+   "Skill — React",
+   "Thank you for considering my application.",
+   "Sincerely,",
+   "Sam Rivers"
+  ],
+  "job-6-resume": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Project — Campus map in TypeScript and React",
+   "Skill — Python",
+   "Skill — SQL",
+   "Skill — TypeScript",
+   "Skill — React"
+  ],
+  "job-6-cover": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Dear Hiring Team,",
+   "I am applying for the Senior Software Engineer position at Tessera Maps.",
+   "The following highlights from my background are relevant to the role.",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Project — Campus map in TypeScript and React",
+   "Skill — Python",
+   "Skill — SQL",
+   "Skill — TypeScript",
+   "Skill — React",
+   "Thank you for considering my application.",
+   "Sincerely,",
+   "Sam Rivers"
+  ],
+  "job-7-resume": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Project — Campus map in TypeScript and React",
+   "Skill — Python",
+   "Skill — SQL",
+   "Skill — TypeScript",
+   "Skill — React"
+  ],
+  "job-7-cover": [
+   "Sam Rivers",
+   "sam@example.com",
+   "+1 416 555 0100",
+   "github.com/example",
+   "Dear Hiring Team,",
+   "I am applying for the Marketing Intern position at Juniper & Vale.",
+   "The following highlights from my background are relevant to the role.",
+   "Experience — Teaching assistant for an introductory programming course of 60 students",
+   "Education — BSc Computer Science, Example University, expected April 2028",
+   "Project — Bus-delay tracker in Python that reads a public feed every minute and stores it in SQL",
+   "Project — Campus map in TypeScript and React",
+   "Skill — Python",
+   "Skill — SQL",
+   "Skill — TypeScript",
+   "Skill — React",
+   "Thank you for considering my application.",
+   "Sincerely,",
+   "Sam Rivers"
+  ]
+ }
+}
